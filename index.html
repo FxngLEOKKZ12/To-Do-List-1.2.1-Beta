@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Minimal Kanban Note</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📝 Minimal Kanban Note</h1>
+      <button id="help-btn" title="วิธีใช้งาน">?</button>
+    </header>
+    <main class="board">
+      <div class="column" data-status="todo">
+        <h2>งานที่ต้องทำ</h2>
+        <div class="note-list" id="todo-list"></div>
+        <button class="add-note" data-status="todo">＋ เพิ่มโน้ต</button>
+      </div>
+      <div class="column" data-status="doing">
+        <h2>กำลังทำ</h2>
+        <div class="note-list" id="doing-list"></div>
+        <button class="add-note" data-status="doing">＋ เพิ่มโน้ต</button>
+      </div>
+      <div class="column" data-status="done">
+        <h2>เสร็จแล้ว</h2>
+        <div class="note-list" id="done-list"></div>
+        <button class="add-note" data-status="done">＋ เพิ่มโน้ต</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal สำหรับเพิ่ม/แก้ไขโน้ต -->
+  <div id="modal-bg" class="hidden">
+    <div id="modal">
+      <input id="note-title" placeholder="หัวข้อโน้ต...">
+      <textarea id="note-content" rows="4" placeholder="รายละเอียด..."></textarea>
+      <div class="modal-actions">
+        <button id="save-note">💾 Save</button>
+        <button id="cancel-note">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ป๊อปอัพคู่มือการใช้งาน -->
+  <div id="guide-popup" class="hidden">
+    <div class="guide-box">
+      <h3>คู่มือการใช้งาน Kanban Note</h3>
+      <ul>
+        <li>➕ เพิ่มโน้ตในแต่ละคอลัมน์</li>
+        <li>🎯 ลากโน้ตข้ามคอลัมน์ (To Do, Doing, Done)</li>
+        <li>📝 คลิกโน้ตเพื่อแก้ไข</li>
+        <li>🗑️ คลิกถังขยะเพื่อลบโน้ต</li>
+        <li>💾 ข้อมูลไม่หาย ใช้ LocalStorage</li>
+        <li>🖱️ ถ้ามีโน้ตเยอะ เลื่อนในแต่ละคอลัมน์ได้</li>
+      </ul>
+      <button id="close-guide">ปิด</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
